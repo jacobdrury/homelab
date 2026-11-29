@@ -54,3 +54,36 @@ spec:
       remoteRef:
         key: prd Shelf Argo Deploy Key
         property: private key
+---
+# Argo repository credential for the private jacobdrury/t3-runner repo (apps/t3-work, apps/t3-personal).
+# Homelab 1Password item: "prd T3 Runner Argo Deploy Key" (SSH key), added to the
+# t3-runner repo as a read-only deploy key named "argocd-homelab (read-only)".
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: repo-t3-runner
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "0"
+spec:
+  refreshInterval: 1h
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: onepassword
+  target:
+    name: repo-t3-runner
+    creationPolicy: Owner
+    template:
+      engineVersion: v2
+      metadata:
+        labels:
+          argocd.argoproj.io/secret-type: repository
+      data:
+        type: git
+        url: git@github.com:jacobdrury/t3-runner.git
+        sshPrivateKey: "{{ .sshPrivateKey }}"
+  data:
+    - secretKey: sshPrivateKey
+      remoteRef:
+        key: prd T3 Runner Argo Deploy Key
+        property: private key
