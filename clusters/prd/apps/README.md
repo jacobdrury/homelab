@@ -10,6 +10,7 @@
 | Pi-hole | `pihole/` — Deployment ×2; ConfigMaps; DNS LB `.22`; Authentik Proxy (UI cutover pending) |
 | IT-Tools | `it-tools/` — sharevb fork; Envoy → Service at `it-tools.lab` |
 | Transitional | `transitional/` — Envoy HTTPS → legacy Pi-hole LXC / scarif / proxmox |
+| T3 runners | `t3-work/`, `t3-personal/` — thin Applications for the private `jacobdrury/t3-runner` repo; T3 Code servers on the tailnet via Tailscale Ingress (`tag:t3-work`, `tag:t3-personal`) |
 
 Each app: `application.yaml` + optional `values.yaml` / `resources.yaml` (HTTPRoutes, etc.).
 
