@@ -10,9 +10,9 @@ Local break-glass: credentials from each project's `moon.yml` (`TOFU_SECRET_*` /
 
 ## Cloudflare (`infrastructure/cloudflare/`)
 
-Manages GitHub Pages records (imported), `*.lab.jacobdrury.com` infra A records, and the **R2** bucket `homelab-tofu-state` (OpenTofu remote state).
+Manages GitHub Pages records (imported), `*.lab.jacobdrury.com` infra A records, the **R2** bucket `homelab-tofu-state` (OpenTofu remote state), and the `tinytoesandtots.com` zone. That zone's apex record belongs to Wrangler in the tinytoes repo.
 
-API token needs **Zone DNS Edit** on `jacobdrury.com` plus **Account Workers R2 Storage Write**.
+API token needs **Zone Edit**, **DNS Edit** and **Single Redirect Edit** on all zones in the account, plus **Account Workers R2 Storage Write**. It covers all zones because it creates one.
 
 ## UniFi (`infrastructure/unifi/`)
 

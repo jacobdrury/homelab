@@ -4,12 +4,12 @@ stack: 'infrastructure'
 
 project:
   name: 'cloudflare'
-  description: 'Cloudflare DNS + R2 (jacobdrury.com, tofu state bucket)'
+  description: 'Cloudflare DNS + R2 (jacobdrury.com, tinytoesandtots.com, tofu state bucket)'
 
 tags:
   - opentofu
 
-# Token needs Zone DNS Edit on jacobdrury.com + Account Workers R2 Storage Write.
+# Token needs Zone, DNS and Single Redirect Edit on all zones in the account + Account Workers R2 Storage Write.
 # op:// refs — use item ID when the 1Password title contains parentheses.
 env:
   TOFU_SECRET_TF_VAR_cloudflare_api_token: 'op://Homelab/Cloudflare Zone DNS API Token/credential'

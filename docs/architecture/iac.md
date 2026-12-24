@@ -10,7 +10,7 @@ Locked leans: [decisions](../decisions.md). Apply tooling: [local-tools](../setu
 
 | Layer | Tool | Repo path | Applies with |
 |-------|------|-----------|--------------|
-| Public DNS (`jacobdrury.com`, `*.lab`) + R2 tofu state bucket | **OpenTofu** | `infrastructure/cloudflare/` | `moon run cloudflare:apply` |
+| Public DNS (`jacobdrury.com`, `*.lab`, `tinytoesandtots.com` except its apex) + R2 tofu state bucket | **OpenTofu** | `infrastructure/cloudflare/` | `moon run cloudflare:apply` |
 | UniFi networks + firewall + selected switch ports | **OpenTofu** | `infrastructure/unifi/` | `moon run unifi:apply` |
 | Pi-hole policy (lists, domains, upstreams, local DNS, zone forward) | **ConfigMaps** + sync sidecar | `clusters/prd/apps/pihole/` | Git push → Argo |
 | Tailscale (policy, DNS, routes, keys, device settings) | **OpenTofu** | `infrastructure/tailscale/` | `moon run tailscale:apply` |
