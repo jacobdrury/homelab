@@ -73,7 +73,8 @@ spec:
                   tar -tzf "${out}.partial" >/dev/null
                   mv "${out}.partial" "${out}"
                   rm -f /backup/*.partial
-                  ls -1t /backup/opengym-*.tar.gz | tail -n +"$((KEEP + 1))" | while read -r f; do
+                  # Sort by name, not mtime. The name uses the cluster clock, mtime uses the NAS clock.
+                  ls -1r /backup/opengym-*.tar.gz | tail -n +"$((KEEP + 1))" | while read -r f; do
                     rm -f "${f}"
                   done
                   ls -lh /backup
