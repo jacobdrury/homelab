@@ -1,0 +1,104 @@
+# Nightly copy of /data to NFS on scarif. Keeps the newest 14 archives.
+# Restore steps: README.md.
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: opengym-backup
+  namespace: opengym
+  annotations:
+    argocd.argoproj.io/sync-options: Prune=false,Delete=false
+spec:
+  accessModes:
+    - ReadWriteMany
+  storageClassName: scarif-nfs
+  resources:
+    requests:
+      storage: 20Gi
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: opengym-backup
+  namespace: opengym
+spec:
+  schedule: "30 3 * * *"
+  timeZone: America/Chicago
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 2
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 3
+      activeDeadlineSeconds: 1800
+      template:
+        metadata:
+          labels:
+            app.kubernetes.io/name: opengym-backup
+        spec:
+          restartPolicy: Never
+          automountServiceAccountToken: false
+          # The iSCSI volume attaches to one node, so run beside the app.
+          affinity:
+            podAffinity:
+              requiredDuringSchedulingIgnoredDuringExecution:
+                - topologyKey: kubernetes.io/hostname
+                  labelSelector:
+                    matchLabels:
+                      app.kubernetes.io/name: opengym
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 99
+            runAsGroup: 100
+            fsGroup: 100
+            fsGroupChangePolicy: OnRootMismatch
+            seccompProfile:
+              type: RuntimeDefault
+          containers:
+            - name: backup
+              image: docker.io/library/alpine:3.24.4@sha256:0f49f331d9212aff11b932863be4eb01cdf962969aa86dab7d1ee21ac6f5f52b
+              imagePullPolicy: IfNotPresent
+              env:
+                - name: KEEP
+                  value: "14"
+              command:
+                - /bin/sh
+                - -ec
+                - |
+                  umask 077
+                  # The app always writes this file. Without it the data volume is not mounted.
+                  test -s /data/secret
+                  out="/backup/opengym-$(date -u +%Y%m%dT%H%M%SZ).tar.gz"
+                  tar -czf "${out}.partial" --exclude=./lost+found -C /data .
+                  tar -tzf "${out}.partial" >/dev/null
+                  mv "${out}.partial" "${out}"
+                  rm -f /backup/*.partial
+                  ls -1t /backup/opengym-*.tar.gz | tail -n +"$((KEEP + 1))" | while read -r f; do
+                    rm -f "${f}"
+                  done
+                  ls -lh /backup
+              resources:
+                requests:
+                  cpu: 10m
+                  memory: 32Mi
+                limits:
+                  memory: 256Mi
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                capabilities:
+                  drop:
+                    - ALL
+              volumeMounts:
+                - name: data
+                  mountPath: /data
+                  readOnly: true
+                - name: backup
+                  mountPath: /backup
+          volumes:
+            - name: data
+              persistentVolumeClaim:
+                claimName: opengym-data
+            - name: backup
+              persistentVolumeClaim:
+                claimName: opengym-backup

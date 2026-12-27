@@ -1,0 +1,213 @@
+# openGym: https://github.com/DuarteSantos8/openGym
+# Data is JSON files under /data. The app has no Postgres or MariaDB support.
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: opengym-data
+  namespace: opengym
+  annotations:
+    # scarif-iscsi has reclaimPolicy Delete, so a pruned claim would destroy the workout history.
+    argocd.argoproj.io/sync-options: Prune=false,Delete=false
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: scarif-iscsi
+  resources:
+    requests:
+      storage: 5Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: opengym
+  namespace: opengym
+  labels:
+    app.kubernetes.io/name: opengym
+spec:
+  # Two API processes must never write the same files.
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: opengym
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: opengym
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        fsGroup: 100
+        fsGroupChangePolicy: OnRootMismatch
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        # Keep api and web on the same release.
+        - name: api
+          image: ghcr.io/duartesantos8/opengym-api:1.4.7@sha256:a3ce0f7d77d6b7f5a4bc4388b366094621eb22ada1c0c49b8611af750fe89fb7
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: PORT
+              value: "3000"
+            - name: DATA_DIR
+              value: /data
+            - name: TZ
+              value: America/Chicago
+            # Passkeys are bound to RP_ID. Changing the hostname invalidates them.
+            - name: RP_ID
+              value: opengym.lab.jacobdrury.com
+            - name: ORIGIN
+              value: https://opengym.lab.jacobdrury.com
+            # The first profile on an empty instance becomes the owner.
+            - name: FIRST_USER_ADMIN
+              value: "1"
+            - name: ALLOW_GUEST
+              value: "0"
+            # Public client with PKCE, so there is no client secret.
+            # Provider and group: apps/authentik/blueprints-opengym.yaml.
+            - name: OIDC_ISSUER
+              value: https://auth.lab.jacobdrury.com/application/o/opengym/
+            - name: OIDC_CLIENT_ID
+              value: opengym
+            - name: OIDC_LABEL
+              value: Authentik
+            - name: OIDC_SCOPES
+              value: openid profile email groups
+            - name: OIDC_ROLE_MAP
+              value: access=openGym Users, admin=authentik Admins
+            # Closes passkey sign-up, which is otherwise open to anyone who can reach the URL.
+            - name: OIDC_ONLY
+              value: "1"
+          ports:
+            - name: api
+              containerPort: 3000
+          startupProbe:
+            httpGet:
+              path: /api/health
+              port: api
+            periodSeconds: 5
+            failureThreshold: 24
+          readinessProbe:
+            httpGet:
+              path: /api/health
+              port: api
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /api/health
+              port: api
+            periodSeconds: 30
+            timeoutSeconds: 5
+          resources:
+            requests:
+              cpu: 10m
+              memory: 128Mi
+            limits:
+              memory: 512Mi
+          securityContext:
+            # nobody:users on Unraid, so the backup job can read these files and write to NFS.
+            runAsUser: 99
+            runAsGroup: 100
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
+          volumeMounts:
+            - name: data
+              mountPath: /data
+            - name: tmp
+              mountPath: /tmp
+        - name: web
+          image: ghcr.io/duartesantos8/opengym-web:1.4.7@sha256:f513e0e257cfdc729a032bbb76e6c2edd2a634bb02f4ef657de0321c9d0d8ea9
+          imagePullPolicy: IfNotPresent
+          env:
+            # uid 101 cannot bind the image's default port 80 here.
+            - name: NGINX_PORT
+              value: "8080"
+            # Same pod. An IP also means nginx never queries its Docker-only default resolver.
+            - name: BACKEND
+              value: 127.0.0.1
+            - name: PORT
+              value: "3000"
+          ports:
+            - name: http
+              containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /
+              port: http
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /
+              port: http
+            initialDelaySeconds: 15
+            periodSeconds: 30
+          resources:
+            requests:
+              cpu: 10m
+              memory: 32Mi
+            limits:
+              memory: 128Mi
+          securityContext:
+            runAsUser: 101
+            runAsGroup: 101
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: opengym-data
+        - name: tmp
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: opengym
+  namespace: opengym
+  labels:
+    app.kubernetes.io/name: opengym
+spec:
+  selector:
+    app.kubernetes.io/name: opengym
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http
+---
+# No Authentik proxy here. The mobile app sends a bearer token and cannot pass a login page.
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: opengym
+  namespace: opengym
+spec:
+  parentRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: lab
+      namespace: envoy-gateway-system
+      sectionName: https
+  hostnames:
+    - opengym.lab.jacobdrury.com
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /
+      # Exercise videos can take longer than Envoy's 15s default over a phone connection.
+      timeouts:
+        request: 300s
+      backendRefs:
+        - group: ""
+          kind: Service
+          name: opengym
+          port: 8080
+          weight: 1

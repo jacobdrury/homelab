@@ -9,6 +9,7 @@
 | Home Assistant | `home-assistant/` — Container **2026.8.3** + CNPG recorder + Authentik OIDC (live) |
 | Pi-hole | `pihole/` — Deployment ×2; ConfigMaps; DNS LB `.22`; Authentik Proxy (UI cutover pending) |
 | IT-Tools | `it-tools/` — sharevb fork; Envoy → Service at `it-tools.lab` |
+| openGym | `opengym/`, workout tracker at `opengym.lab`. Envoy → Service + Authentik OIDC. JSON files on iSCSI, nightly NFS backup |
 | Transitional | `transitional/` — Envoy HTTPS → legacy Pi-hole LXC / scarif / proxmox |
 
 Each app: `application.yaml` + optional `values.yaml` / `resources.yaml` (HTTPRoutes, etc.).

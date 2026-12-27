@@ -135,4 +135,4 @@ Validated (Sep 2026): smoke Pod RWO write/delete. NFS + iSCSI CSI both in housek
 
 ## Backups
 
-Parity ≠ backup. UD also has no parity. Choose tooling **after** Unraid is stable ([roadmap Phase 1c](../roadmap.md#phase-1c--backups)).
+Parity ≠ backup. UD also has no parity. Choose tooling **after** Unraid is stable ([roadmap Phase 1c](../roadmap.md#phase-1c--backups)). Until then, openGym has its own nightly archive on NFS ([restore steps](../../clusters/prd/apps/opengym/README.md#restore-a-backup)).
