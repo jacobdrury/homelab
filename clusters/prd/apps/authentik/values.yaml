@@ -26,6 +26,7 @@ blueprints:
     - authentik-blueprint-pihole
     - authentik-blueprint-grafana
     - authentik-blueprint-shelf
+    - authentik-blueprint-opengym
 
 global:
   volumes:

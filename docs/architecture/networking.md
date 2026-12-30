@@ -66,7 +66,7 @@ OpenTofu under `infrastructure/unifi/` (API key in 1Password). **Zone-Based Fire
 | DNS for automation | **Cloudflare** (Squarespace has no usable DNS API for LE) |
 | Later | Transfer registration → Cloudflare Registrar |
 
-**Preserve on cutover:** GitHub Pages for apex `jacobdrury.com` (`www` + A records; **DNS-only** / grey cloud).
+The apex `jacobdrury.com` and `www` belong to the [jacob-drury](https://github.com/jacobdrury/jacob-drury) repo, which manages their DNS with its own OpenTofu project.
 
 ### IaC (Cloudflare)
 
