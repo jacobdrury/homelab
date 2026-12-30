@@ -11,6 +11,14 @@ talosctl = "1.12.7"
 k9s = "0.60.0"
 rust = "1.100.1"
 
+# moon 2.6.10 still downloads its built-in plugins from ghcr.io/moonrepo, which
+# stopped working when the organization was renamed to titon. proto passes these
+# to moon through its shim. Remove both once the pinned moon defaults to titon.
+# https://titon.dev/blog/titon-github-rename
+[env]
+MOON_BUILTIN_REGISTRY_NAMESPACE = "titon"
+PROTO_BUILTIN_REGISTRY_NAMESPACE = "titon"
+
 [plugins.tools]
 tofu = "https://raw.githubusercontent.com/appthrust/proto-toml-plugins/main/tofu/plugin.toml"
 kubectl = "https://raw.githubusercontent.com/trillion-labs/proto-plugins/refs/heads/main/kubectl.toml"

@@ -30,7 +30,7 @@ jobs:
           fetch-depth: 0
           filter: blob:none
 
-      - uses: moonrepo/setup-toolchain@v0
+      - uses: titon/setup-toolchain@v0
         with:
           auto-install: true
 
@@ -93,7 +93,7 @@ jobs:
           fi
           moon ci :apply
 
-      - uses: moonrepo/run-report-action@v1
+      - uses: titon/moon-run-report@v2
         if: github.event_name == 'pull_request' && (success() || failure())
         with:
           access-token: ${{ secrets.GITHUB_TOKEN }}
