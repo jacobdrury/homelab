@@ -126,8 +126,9 @@ spec:
               cpu: 25m
               memory: 1Gi
             limits:
-              # 2Gi OOMs during Cleanuparr-driven anime SeasonSearch (aliases × indexers).
-              memory: 4Gi
+              # .NET caps its heap at 75% of this limit, so 4Gi ran out at 3 GiB during
+              # Cleanuparr's anime season searches without a kubelet OOMKill.
+              memory: 8Gi
       volumes:
         - name: config
           persistentVolumeClaim:
