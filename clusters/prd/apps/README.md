@@ -11,6 +11,7 @@
 | IT-Tools | `it-tools/` — sharevb fork; Envoy → Service at `it-tools.lab` |
 | openGym | `opengym/`, workout tracker at `opengym.lab`. Envoy → Service + Authentik OIDC. JSON files on iSCSI, nightly NFS backup |
 | Transitional | `transitional/` — Envoy HTTPS → legacy Pi-hole LXC / scarif / proxmox |
+| T3 runners | `t3-work/`, `t3-personal/` — thin Applications for the private `jacobdrury/t3-runner` repo; T3 Code servers on the tailnet via Tailscale Ingress (`tag:t3-work`, `tag:t3-personal`) |
 
 Each app: `application.yaml` + optional `values.yaml` / `resources.yaml` (HTTPRoutes, etc.).
 

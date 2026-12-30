@@ -1,0 +1,26 @@
+# T3 Code work runner. Thin Argo Application. Manifests, image pins, and ExternalSecrets
+# live in the private jacobdrury/t3-runner repo (deploy/work).
+# Homelab owns: Argo repo credential (platform/argocd/resources.yaml), Tailscale tag and grant (infrastructure/tailscale).
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: t3-work
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "15"
+spec:
+  project: default
+  source:
+    repoURL: git@github.com:jacobdrury/t3-runner.git
+    targetRevision: main
+    path: deploy/work
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: t3-work
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+      - ServerSideApply=true

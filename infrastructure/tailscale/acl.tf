@@ -12,6 +12,9 @@ locals {
       "tag:k8s-operator" = ["autogroup:admin"]
       "tag:k8s"          = ["tag:k8s-operator", "autogroup:admin"]
       "tag:ci"           = ["autogroup:admin"]
+      # T3 Code runner pods (jacobdrury/t3-runner). Tailscale operator Ingress proxies carry these tags.
+      "tag:t3-work"     = ["tag:k8s-operator", "autogroup:admin"]
+      "tag:t3-personal" = ["tag:k8s-operator", "autogroup:admin"]
     }
 
     grants = [
@@ -26,6 +29,12 @@ locals {
         src = ["autogroup:member"]
         dst = ["autogroup:member", "tag:k8s", "tag:k8s-operator"]
         ip  = ["*"]
+      },
+      # T3 Code runners: tailnet HTTPS for the T3 mobile and desktop apps. Tailnet admins only.
+      {
+        src = ["autogroup:admin"]
+        dst = ["tag:t3-work", "tag:t3-personal"]
+        ip  = ["443"]
       },
       # GitHub Actions (ephemeral tag:ci): UniFi on Homelab gateway.
       {
