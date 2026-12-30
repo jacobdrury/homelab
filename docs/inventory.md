@@ -91,7 +91,7 @@ VM is **powered off** with **onboot disabled**; keep the disk until configs on i
 | OS | **Unraid** · hostname **`scarif`** |
 | Boot | Samsung USB flash 128 GB (`sda`) |
 | GPU | — (GTX 780 removed Aug 2025) |
-| LAN | **bond0** (`eth0`+`eth1`) + **br0** · Homelab VLAN 5 · `192.168.5.10` static · DNS `192.168.1.11` · UI: `http://scarif.lab.jacobdrury.com` (HTTP only) |
+| LAN | **bond0** (`eth0`+`eth1`) + **br0** · Homelab VLAN 5 · `192.168.5.10` static · DNS `192.168.5.1`, then `1.1.1.1` · UI: `http://scarif.lab.jacobdrury.com` (HTTP only) |
 | Array | **Started** · no data or parity disks assigned |
 | Plugins | **Unassigned Devices** (mount + NFS share) |
 | VMs | **naboo** — Talos worker · libvirt + domains on `/mnt/disks/naboo-ssd/` (array `/mnt/user` empty) |
