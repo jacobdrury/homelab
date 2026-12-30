@@ -50,7 +50,7 @@ spec:
           effect: NoSchedule
       containers:
         - name: pihole
-          image: docker.io/pihole/pihole:2026.09.0@sha256:5b9c8cf51de7d6d3f2240dbe72baf5f06e1fd39cb4d77a99fab4fa13e23bd1be
+          image: docker.io/pihole/pihole:2026.12.0@sha256:dfc42061ef48df869b8ac128ff7a5d4af021d113419ac1458995f100f870d026
           imagePullPolicy: IfNotPresent
           ports:
             - name: dns-tcp
