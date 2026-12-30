@@ -10,7 +10,7 @@ Local break-glass: credentials from each project's `moon.yml` (`TOFU_SECRET_*` /
 
 ## Cloudflare (`infrastructure/cloudflare/`)
 
-Manages GitHub Pages records (imported), `*.lab.jacobdrury.com` infra A records, and the **R2** bucket `homelab-tofu-state` (OpenTofu remote state).
+Manages `*.lab.jacobdrury.com` infra A records, and the **R2** bucket `homelab-tofu-state` (OpenTofu remote state).
 
 API token needs **Zone DNS Edit** on `jacobdrury.com` plus **Account Workers R2 Storage Write**.
 
