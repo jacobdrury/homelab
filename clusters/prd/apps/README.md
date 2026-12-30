@@ -6,7 +6,7 @@
 | Authentik | `authentik/` — SSO IdP at `auth.lab`; CNPG Postgres + Helm; **blueprints** for OIDC apps (Argo, HA) + Proxy (media/Kuma) |
 | Uptime Kuma | `uptime-kuma/` — `uptime.lab` via Authentik Proxy; DB on **shared MariaDB** |
 | Media | `media/` — qBit (+ Mullvad WG sidecar), Sonarr ×2, Prowlarr, Jellyfin; **configs copied from arr VM** |
-| Home Assistant | `home-assistant/` — Container **2026.8.3** + CNPG recorder + Authentik OIDC (live) |
+| Home Assistant | `home-assistant/` — Container **2026.12.4** + CNPG recorder + Authentik OIDC (live) |
 | Pi-hole | `pihole/` — Deployment ×2; ConfigMaps; DNS LB `.22`; Authentik Proxy (UI cutover pending) |
 | IT-Tools | `it-tools/` — sharevb fork; Envoy → Service at `it-tools.lab` |
 | openGym | `opengym/`, workout tracker at `opengym.lab`. Envoy → Service + Authentik OIDC. JSON files on iSCSI, nightly NFS backup |

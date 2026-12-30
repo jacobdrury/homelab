@@ -29,7 +29,8 @@ Envoy → Service (native HA + OIDC). **Not** Authentik Proxy. Blueprint: `../au
 
 ## Notes
 
-- Image pinned **`2026.9.4`** (`2026.9.1` localhost bind regression was skipped; 2026.9.4 verified on `0.0.0.0:8123`).
+- Image pinned **`2026.12.4`**. Do not go below `2026.12.2`: older versions have the [critical orjson flaw](https://www.home-assistant.io/blog/2026/12/11/critical-security-update-in-home-assistant-2026-12-2/), and Nabu Casa blocks their remote access.
+- `auth_oidc` is **1.4.0**, installed by hand on the PVC (HACS does not track it). Check its releases with each Core upgrade.
 - **`hostNetwork`:** LAN mDNS/HomeKit discovery; binds node `:8123`. Ingress path unchanged (Envoy → ClusterIP Service → host endpoint).
 - IoT: UniFi Homelab→IoT + IoT→Envoy `.21:80/443` + mDNS Homelab/IoT.
 - Homepage + Uptime Kuma: `homeassistant.lab.jacobdrury.com`.
