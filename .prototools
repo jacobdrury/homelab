@@ -1,4 +1,4 @@
-moon = "2.6.5"
+moon = "2.6.10"
 # renovate: datasource=github-releases depName=opentofu/opentofu
 tofu = "1.13.13"
 # renovate: datasource=github-releases depName=kubernetes/kubernetes versioning=docker
@@ -10,6 +10,14 @@ talosctl = "1.12.7"
 # renovate: datasource=github-releases depName=derailed/k9s
 k9s = "0.51.0"
 rust = "1.99.0"
+
+# moon 2.6.10 still downloads its built-in plugins from ghcr.io/moonrepo, which
+# stopped working when the organization was renamed to titon. proto passes these
+# to moon through its shim. Remove both once the pinned moon defaults to titon.
+# https://titon.dev/blog/titon-github-rename
+[env]
+MOON_BUILTIN_REGISTRY_NAMESPACE = "titon"
+PROTO_BUILTIN_REGISTRY_NAMESPACE = "titon"
 
 [plugins.tools]
 tofu = "https://raw.githubusercontent.com/appthrust/proto-toml-plugins/main/tofu/plugin.toml"

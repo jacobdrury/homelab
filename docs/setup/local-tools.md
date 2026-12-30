@@ -17,8 +17,8 @@ brew install --cask 1password-cli
 
 # proto — installs moon, OpenTofu, kubectl, helm per .prototools
 bash <(curl -fsSL https://moonrepo.dev/install/proto.sh)
-export PATH="$HOME/.proto/bin:$PATH"
-echo 'export PATH="$HOME/.proto/bin:$PATH"' >> ~/.zshrc
+export PATH="$HOME/.proto/shims:$HOME/.proto/bin:$PATH"
+echo 'export PATH="$HOME/.proto/shims:$HOME/.proto/bin:$PATH"' >> ~/.zshrc
 
 proto install
 ```

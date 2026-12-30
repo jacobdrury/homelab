@@ -31,7 +31,7 @@ Full index: **[docs/README.md](docs/README.md)**
 
 ```bash
 bash <(curl -fsSL https://moonrepo.dev/install/proto.sh)
-export PATH="$HOME/.proto/bin:$PATH"
+export PATH="$HOME/.proto/shims:$HOME/.proto/bin:$PATH"
 
 proto install                 # or: moon run root:tools-install
 moon run root:check
