@@ -40,7 +40,8 @@ controller:
       cpu: 50m
       memory: 256Mi
     limits:
-      memory: 1Gi
+      # 1Gi was OOMKilled while applying the kube-prometheus-stack CRDs.
+      memory: 2Gi
 
 repoServer:
   replicas: 1
@@ -49,7 +50,8 @@ repoServer:
       cpu: 50m
       memory: 128Mi
     limits:
-      memory: 256Mi
+      # 256Mi was OOMKilled rebuilding every app after a cache flush.
+      memory: 512Mi
 
 redis:
   resources:

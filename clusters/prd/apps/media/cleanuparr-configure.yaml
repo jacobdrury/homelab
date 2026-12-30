@@ -296,9 +296,10 @@ data:
     else:
         req("POST", f"/api/seeding-rules/{qbit_id}", unlinked_rule)
 
-    # Anime SeasonSearch is memory-heavy (aliases × indexers). 15m proactive cadence
-    # stacked SeasonSearch until Sonarr OOM'd and hung HTTP; prefer episode searches
-    # and a wider interval so peak heap stays under the 4Gi limit.
+    # Anime SeasonSearch is memory-heavy (aliases × indexers), and a 15m interval
+    # stacked searches until Sonarr ran out of heap. Episode mode does not prevent
+    # it: Cleanuparr always searches finished anime seasons whole. The sonarr-anime
+    # memory limit has to cover those searches.
     req(
         "PUT",
         "/api/configuration/seeker",
@@ -373,7 +374,7 @@ spec:
       restartPolicy: OnFailure
       containers:
         - name: configure
-          image: docker.io/library/python:3.15.2-alpine@sha256:a0f2e268f2ce8f3709611a90054ec6a8ae31f6251f5896b8648b9bb99835e30a
+          image: docker.io/library/python:3.15.3-alpine@sha256:13776e2caf0d34b5e76aedb7cec8682d4912b694e2cfda15ec7391124c1d211b
           imagePullPolicy: IfNotPresent
           command: ["python3", "/scripts/configure.py"]
           env:

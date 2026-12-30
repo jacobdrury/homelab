@@ -121,6 +121,12 @@ locals {
       url   = "https://homeassistant.${local.zone}/"
       group = "Home"
     }
+    opengym = {
+      name                  = "openGym"
+      url                   = "https://opengym.${local.zone}/api/health"
+      group                 = "Home"
+      accepted_status_codes = ["200"]
+    }
     pihole = {
       name                  = "Pi-hole"
       # In-cluster (Authentik gates the public URL; no web password / no public API skip).
@@ -141,7 +147,7 @@ locals {
   monitor_order = {
     Platform       = ["homepage", "argocd", "grafana", "authentik", "it_tools", "shelf", "shelf_restate"]
     Media          = ["jellyfin", "seerr", "qbittorrent", "mullvad", "sonarr", "sonarr_tv", "prowlarr", "cleanuparr", "unmanic"]
-    Home           = ["homeassistant"]
+    Home           = ["homeassistant", "opengym"]
     Infrastructure = ["pihole", "scarif"]
   }
 }
