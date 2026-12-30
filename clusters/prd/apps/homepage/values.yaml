@@ -340,6 +340,11 @@ config:
                     description: Home automation
                     icon: home-assistant.png
                     siteMonitor: https://homeassistant.lab.jacobdrury.com
+                - openGym:
+                    href: https://opengym.lab.jacobdrury.com
+                    description: Workout tracker
+                    icon: opengym.png
+                    siteMonitor: https://opengym.lab.jacobdrury.com/api/health
 
   # Kubernetes widget (relocated to footer via custom.css). Needs metrics-server.
   widgets:
