@@ -40,7 +40,8 @@ controller:
       cpu: 50m
       memory: 256Mi
     limits:
-      memory: 1Gi
+      # 1Gi was OOMKilled while applying the kube-prometheus-stack CRDs.
+      memory: 2Gi
 
 repoServer:
   replicas: 1
