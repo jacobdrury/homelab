@@ -1,5 +1,7 @@
 # Language toolchains — versions pinned in /.prototools (versionFromPrototools defaults on).
 rust:
+  # ghcr.io/moonrepo refuses anonymous pulls, so load the plugin from its GitHub release.
+  plugin: "https://github.com/moonrepo/plugins/releases/download/rust_toolchain-v1.0.12/rust_toolchain.wasm"
   syncToolchainConfig: true
   components:
     - rustfmt
