@@ -296,9 +296,10 @@ data:
     else:
         req("POST", f"/api/seeding-rules/{qbit_id}", unlinked_rule)
 
-    # Anime SeasonSearch is memory-heavy (aliases × indexers). 15m proactive cadence
-    # stacked SeasonSearch until Sonarr OOM'd and hung HTTP; prefer episode searches
-    # and a wider interval so peak heap stays under the 4Gi limit.
+    # Anime SeasonSearch is memory-heavy (aliases × indexers), and a 15m interval
+    # stacked searches until Sonarr ran out of heap. Episode mode does not prevent
+    # it: Cleanuparr always searches finished anime seasons whole. The sonarr-anime
+    # memory limit has to cover those searches.
     req(
         "PUT",
         "/api/configuration/seeker",
