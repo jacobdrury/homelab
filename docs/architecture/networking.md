@@ -66,7 +66,7 @@ OpenTofu under `infrastructure/unifi/` (API key in 1Password). **Zone-Based Fire
 | DNS for automation | **Cloudflare** (Squarespace has no usable DNS API for LE) |
 | Later | Transfer registration → Cloudflare Registrar |
 
-**Preserve on cutover:** GitHub Pages for apex `jacobdrury.com` (`www` + A records; **DNS-only** / grey cloud).
+The apex `jacobdrury.com` and `www` belong to the [jacob-drury](https://github.com/jacobdrury/jacob-drury) repo, which manages their DNS with its own OpenTofu project.
 
 ### IaC (Cloudflare)
 
@@ -91,7 +91,7 @@ OpenTofu under `infrastructure/unifi/` (API key in 1Password). **Zone-Based Fire
 | `endor.lab.jacobdrury.com` | `192.168.5.13` | Talos CP #3 (Phase 4) |
 | `naboo.lab.jacobdrury.com` | `192.168.5.14` | Talos worker on scarif (**live**) |
 
-**Apps:** `*.lab.jacobdrury.com` A records → **Envoy VIP `192.168.5.21`** (secondary IP on yavin; hostNetwork Envoy). Download stack (`sonarr` / `sonarr-tv` / `prowlarr` / `qbittorrent` / `cleanuparr` / `unmanic`) and Uptime Kuma go Envoy → **Authentik Proxy** → in-cluster Services. Jellyfin and Home Assistant go Envoy → in-cluster Service (HA uses Authentik **OIDC** custom component). Pi-hole admin → Authentik Proxy → in-cluster Service. DNS via OpenTofu and/or external-dns from HTTPRoutes.
+**Apps:** `*.lab.jacobdrury.com` A records → **Envoy VIP `192.168.5.21`** (secondary IP on yavin; hostNetwork Envoy). Download stack (`sonarr` / `sonarr-tv` / `prowlarr` / `qbittorrent` / `cleanuparr` / `unmanic`), Uptime Kuma, and Shelf go Envoy → **Authentik Proxy** → in-cluster Services. Jellyfin and Home Assistant go Envoy → in-cluster Service (HA uses Authentik **OIDC** custom component). Pi-hole admin → Authentik Proxy → in-cluster Service. DNS via OpenTofu and/or external-dns from HTTPRoutes.
 
 ### Transitional reverse-proxy (strangler)
 

@@ -178,6 +178,16 @@ config:
                 description: Developer utilities
                 icon: it-tools.png
                 siteMonitor: https://it-tools.lab.jacobdrury.com
+            - Shelf:
+                href: https://shelf.lab.jacobdrury.com
+                description: Manga / manhwa shelf
+                icon: mdi-bookshelf
+                siteMonitor: https://shelf.lab.jacobdrury.com/health
+            - Shelf Restate:
+                href: https://shelf-restate.lab.jacobdrury.com
+                description: Restate admin / UI
+                icon: mdi-state-machine
+                siteMonitor: https://shelf-restate.lab.jacobdrury.com/health
         - Media:
             - Jellyfin:
                 href: https://jellyfin.lab.jacobdrury.com
@@ -330,6 +340,11 @@ config:
                     description: Home automation
                     icon: home-assistant.png
                     siteMonitor: https://homeassistant.lab.jacobdrury.com
+                - openGym:
+                    href: https://opengym.lab.jacobdrury.com
+                    description: Workout tracker
+                    icon: opengym.png
+                    siteMonitor: https://opengym.lab.jacobdrury.com/api/health
 
   # Kubernetes widget (relocated to footer via custom.css). Needs metrics-server.
   widgets:

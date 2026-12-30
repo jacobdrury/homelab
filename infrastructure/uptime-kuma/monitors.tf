@@ -41,6 +41,20 @@ locals {
       url   = "https://it-tools.${local.zone}/"
       group = "Platform"
     }
+    shelf = {
+      name                  = "Shelf"
+      # Authentik skip_path_regex ^/health$ — app liveness, not the outpost.
+      url                   = "https://shelf.${local.zone}/health"
+      group                 = "Platform"
+      accepted_status_codes = ["200"]
+    }
+    shelf_restate = {
+      name                  = "Shelf Restate"
+      # Authentik skip_path_regex ^/health$ — Restate admin liveness, not the outpost.
+      url                   = "https://shelf-restate.${local.zone}/health"
+      group                 = "Platform"
+      accepted_status_codes = ["200"]
+    }
     jellyfin = {
       name  = "Jellyfin"
       url   = "https://jellyfin.${local.zone}/"
@@ -107,6 +121,12 @@ locals {
       url   = "https://homeassistant.${local.zone}/"
       group = "Home"
     }
+    opengym = {
+      name                  = "openGym"
+      url                   = "https://opengym.${local.zone}/api/health"
+      group                 = "Home"
+      accepted_status_codes = ["200"]
+    }
     pihole = {
       name                  = "Pi-hole"
       # In-cluster (Authentik gates the public URL; no web password / no public API skip).
@@ -125,9 +145,9 @@ locals {
   group_order = ["Platform", "Media", "Home", "Infrastructure"]
 
   monitor_order = {
-    Platform       = ["homepage", "argocd", "grafana", "authentik", "it_tools"]
+    Platform       = ["homepage", "argocd", "grafana", "authentik", "it_tools", "shelf", "shelf_restate"]
     Media          = ["jellyfin", "seerr", "qbittorrent", "mullvad", "sonarr", "sonarr_tv", "prowlarr", "cleanuparr", "unmanic"]
-    Home           = ["homeassistant"]
+    Home           = ["homeassistant", "opengym"]
     Infrastructure = ["pihole", "scarif"]
   }
 }

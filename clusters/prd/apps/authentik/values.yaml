@@ -25,6 +25,8 @@ blueprints:
     - authentik-blueprint-homeassistant
     - authentik-blueprint-pihole
     - authentik-blueprint-grafana
+    - authentik-blueprint-shelf
+    - authentik-blueprint-opengym
 
 global:
   volumes:
