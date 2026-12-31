@@ -22,6 +22,7 @@ cainjector:
   resources:
     requests:
       cpu: 10m
-      memory: 32Mi
-    limits:
       memory: 64Mi
+    limits:
+      # 64Mi was OOMKilled at startup while caching every CRD in the cluster.
+      memory: 256Mi
